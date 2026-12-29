@@ -31,9 +31,9 @@ The key word is **independent**. If adding a sample changes a normalization stat
 
 ### “Check the experiment.” · “检查实验有没有问题。”
 
-A checksum can tell you whether a file changed. It cannot tell you whether the test set leaked into training. Check the split, weights, inputs, and evaluation method directly. Keep required integrity and safety checks.
+A checksum can tell you whether a file changed. It cannot tell you whether the test set leaked into training. Check the split, weights, inputs, and evaluation method directly.
 
-文件校验值能帮你判断文件有没有变，却不能告诉你测试集是否混进了训练集。该查的是数据划分、模型权重、输入和评估方法。外部接口和安全要求规定的检查仍然要保留。
+文件校验值能帮你判断文件有没有变，却不能告诉你测试集是否混进了训练集。该查的是数据划分、模型权重、输入和评估方法。
 
 If a new persistent format, protocol, dependency, or subsystem is necessary, the agent should explain why and **get your approval first**.
 
@@ -75,27 +75,44 @@ All links point to the same checkout. Run `git pull` there to update them all. S
 <a id="defaults"></a>
 ## Apply by default · 默认启用
 
-Installation makes the skill available on demand. To use it by default, **append** the corresponding line to your client's global instructions. Keep existing instructions intact.
+To apply the skill from the start of every coding task, add the block below to your client's global instructions. If you already have a rule or import for this skill, replace just that part. Keep your other instructions.
 
-安装后可按需调用。若希望默认应用，请将对应内容**追加**到全局指令文件中，不要覆盖已有配置。
+想让助手从设计阶段就遵循这套规则，把下面的模板加到对应的全局指令文件中。如果之前已配置过这个 Skill，只替换旧规则或导入行，保留其他指令。
 
-**Claude Code** — `~/.claude/CLAUDE.md`
+| Client · 客户端 | Global instructions · 全局指令文件 | Skill path in the template · 模板中的 Skill 路径 |
+| --- | --- | --- |
+| Codex | `~/.codex/AGENTS.md` | `~/.codex/skills/engineering-simplicity/SKILL.md` |
+| Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/skills/engineering-simplicity/SKILL.md` |
+| Antigravity CLI (`agy`) | `~/.gemini/config/AGENTS.md` | `~/.gemini/config/skills/engineering-simplicity/SKILL.md` |
 
-```text
-@skills/engineering-simplicity/SKILL.md
+Copy the block as written for Codex. For Claude Code or `agy`, replace only the skill path with the one in the table. If you set `CODEX_HOME`, use that directory instead of `~/.codex` in both Codex paths.
+
+Codex 可直接复制。Claude Code 和 `agy` 只需把模板中 `SKILL.md` 所在的那一行换成表里的对应路径。如果自定义了 `CODEX_HOME`，请将 Codex 两个路径中的 `~/.codex` 都换成实际目录。
+
+```markdown
+## Engineering Simplicity (Mandatory)
+
+Before designing, implementing, modifying, debugging, refactoring,
+or reviewing code, always read and follow the
+`engineering-simplicity` skill:
+
+`~/.codex/skills/engineering-simplicity/SKILL.md`
+
+Apply it by default, even when not explicitly requested, and
+alongside any other relevant skills.
+
+Use it to guide decisions from the beginning of the task,
+not merely as a final cleanup step.
+
+Keep both the implementation and the development process
+as simple as the actual requirements allow.
+
+If already loaded, do not reload it unnecessarily.
+Follow it silently without generating additional checklists,
+compliance reports, or documentation unless requested.
 ```
 
-**Codex** — `~/.codex/AGENTS.md` (adjust both paths if using a custom `CODEX_HOME`)
-
-```text
-Before designing, implementing, refactoring, or reviewing code, read and follow `~/.codex/skills/engineering-simplicity/SKILL.md` by default.
-```
-
-**Antigravity CLI** — `~/.gemini/config/AGENTS.md`
-
-```text
-@[Engineering Simplicity](skills/engineering-simplicity/SKILL.md)
-```
+Start a new session after saving. · 保存后新开一个会话。
 
 The skill guides the agent’s decisions. It does not intercept commands or modify files on its own.
 
