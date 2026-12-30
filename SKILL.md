@@ -1,10 +1,10 @@
 ---
 name: engineering-simplicity
 description: >
-  Use when designing, implementing, refactoring, or reviewing code.
-  Avoid overengineering, unnecessary infrastructure, redundant artifacts,
-  and speculative abstractions. Prefer simple, direct, and scientifically
-  correct solutions.
+  Use when designing, implementing, refactoring, or reviewing code, and when
+  planning experiments, training runs, or ablations. Avoid overengineering
+  and unnecessary computation. Prefer simple, scientifically correct
+  solutions that fit the available time and compute budget.
 ---
 
 # Engineering Simplicity
@@ -57,6 +57,20 @@ Prioritize scientific and numerical correctness over file-level integrity checks
 - Do not confuse auditability with scientific correctness.
 - Never silently change scientific settings to satisfy infrastructure constraints.
 - Test the behavior that matters. Simplicity must not compromise correctness, safety, reproducibility, or necessary error handling.
+
+## Respect time and compute budgets
+
+Before running an experiment, ask: **What decision would its result change?**
+
+Treat GPU hours, wall-clock time, and researcher attention as scarce resources. If the result would not meaningfully change the next decision, do not run the experiment merely for completeness.
+
+- Check existing logs, datasets, checkpoints, predictions, and results first. Prefer direct inspection, analysis, or inexpensive checks when they can answer the question.
+- Do not propose a separate retraining run or ablation for every small change, routine correction, or established practice. Do not turn pilot runs or intermediate evaluations into mandatory stages.
+- When the goal is better performance, combine compatible, well-justified improvements in the next necessary training run.
+- Reserve controlled ablations for consequential uncertainties, explicit research questions, or claims that require attribution.
+- Before proposing an expensive run, explain how different outcomes would change the plan. Estimate elapsed time and GPU hours on the available hardware, and consider what other work the run would delay given the deadline.
+
+Do not confuse experimental rigor with experimental volume. Distinguish expected improvements from measured results. Do not attribute the effects of combined changes to individual components without supporting evidence.
 
 ## Keep changes small
 

@@ -4,13 +4,31 @@
 >
 > 新增一套机制之前，先问一句：**没有它，到底会出什么问题？**
 
-A skill for Claude Code, Codex, and Antigravity CLI (`agy`) that helps coding agents keep research software simple. It asks agents to reuse working code, make the smallest change that solves the problem, and verify the scientific result.
+> Before running an experiment, ask: **What decision would its result change?**
+>
+> 做实验之前，先问一句：**实验结果会改变下一步的决策吗？**
 
-这是一个给科研编程助手用的 Skill。能直接调用现有函数，就别再包一层。只需要改评分逻辑，就别重跑模型。省下的是不必要的工作，不能省的是对结果的验证。
+A skill for Claude Code, Codex, and Antigravity CLI (`agy`) that helps coding agents keep research software simple and spend compute where it matters. Reuse working code and existing results, make the smallest change that solves the problem, and verify the scientific result.
+
+这是一个给科研编程助手用的 Skill。能直接调用现有函数，就别再包一层。能用现有结果回答的问题，就别再占用 GPU。省下的是不必要的工作，不能省的是对结果的验证。
 
 [Read the full rules · 查看完整规则](SKILL.md) · [Install · 安装](#install) · [Apply by default · 默认启用](#defaults)
 
 ## What changes in practice · 实际效果
+
+### “Do we need two training runs?” · “有必要分两次重训吗？”
+
+Suppose a run takes eight hours on all four available GPUs. You want to shuffle batches and adjust warmup to fit the training budget. A separate run just to isolate the effect of shuffling would cost **32 GPU-hours** and delay the combined run by **eight hours**.
+
+假设你只有四张 GPU，跑一轮要占满四张卡八小时。现在想打乱批次顺序，同时按实际训练步数调整预热期。如果先单独跑一轮来测打乱顺序的效果，就要多花 **32 卡时**，还得晚 **8 小时**才能开始跑组合方案。
+
+**If the goal is a better model**, check sample coverage and plot or inspect the learning-rate schedule on CPU. If you would use both changes either way, include them in the next planned run and evaluate the combined result against the existing baseline.
+
+**如果目标是尽快得到更好的模型**，先在 CPU 上检查样本有没有遗漏、重复，学习率曲线是否符合预期。如果无论单项结果如何都打算采用这两项改动，就合进下一次原本要跑的训练，再用已有基线评估整体效果。
+
+**If the claim is that shuffling alone improves performance**, the combined result cannot establish that. A controlled comparison may be worth the time. Check whether existing runs already answer the question first.
+
+**如果论文要证明单独打乱顺序就能提升性能**，组合实验无法支持这个结论。先看已有结果能否回答，再决定是否值得补做受控对照。
 
 ### “Add a new metric.” · “加一个评估指标。”
 
@@ -93,8 +111,8 @@ Codex 可直接复制。Claude Code 和 `agy` 只需把模板中 `SKILL.md` 所�
 ## Engineering Simplicity (Mandatory)
 
 Before designing, implementing, modifying, debugging, refactoring,
-or reviewing code, always read and follow the
-`engineering-simplicity` skill:
+or reviewing code, or planning experiments, training runs, or
+ablations, always read and follow the `engineering-simplicity` skill:
 
 `~/.codex/skills/engineering-simplicity/SKILL.md`
 
