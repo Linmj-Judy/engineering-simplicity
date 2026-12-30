@@ -8,6 +8,10 @@
 >
 > 做实验之前，先问一句：**实验结果会改变下一步的决策吗？**
 
+> Before starting more work, ask: **Will this bring us meaningfully closer to the research goal?**
+>
+> 再加一项工作之前，先问一句：**它真的能让我们更接近科研目标吗？**
+
 A skill for Claude Code, Codex, and Antigravity CLI (`agy`) that helps coding agents keep research software simple and spend compute where it matters. Reuse working code and existing results, make the smallest change that solves the problem, and verify the scientific result.
 
 这是一个给科研编程助手用的 Skill。能直接调用现有函数，就别再包一层。能用现有结果回答的问题，就别再占用 GPU。省下的是不必要的工作，不能省的是对结果的验证。
@@ -29,6 +33,16 @@ Suppose a run takes eight hours on all four available GPUs. You want to shuffle 
 **If the claim is that shuffling alone improves performance**, the combined result cannot establish that. A controlled comparison may be worth the time. Check whether existing runs already answer the question first.
 
 **如果论文要证明单独打乱顺序就能提升性能**，组合实验无法支持这个结论。先看已有结果能否回答，再决定是否值得补做受控对照。
+
+### “Do we need to rerun an old comparison?” · “以前做过的对照，还要重跑吗？”
+
+Suppose an earlier study changed both sample order and batch composition. It cannot isolate the effect of shuffling, but it may still guide the choice of sampler. A new architecture alone is not a reason to start over. First ask what the old results leave unresolved and whether the answer would change the model you choose or a claim you plan to make.
+
+假设以前的对照同时改了样本顺序和批次组成。它无法单独证明打乱顺序的作用，但仍可帮你选择采样方案。换了架构，不代表过去的经验就要清零。重跑前先说清楚：旧结果还没回答什么？答案会改变模型选择或论文结论吗？
+
+**When is it time to write?** If the goal is to beat the state of the art on a specific metric, use validation data to select the model and compare it fairly with the strongest relevant baselines. Once the target is met and the evidence supports the paper’s central claim, start writing. If a secondary metric reveals a serious failure, address it. Otherwise, don't delay the paper to explain every training choice.
+
+**什么时候可以开始写论文？** 如果目标是在指定指标上超过 SOTA，就用验证集选模型，按统一口径与有代表性的最强基线比较。目标达成、核心科学主张有充分证据支持，就开始写。次要指标若暴露了严重问题，应该处理；否则，不必为了逐项解释训练细节而推迟写作。
 
 ### “Add a new metric.” · “加一个评估指标。”
 

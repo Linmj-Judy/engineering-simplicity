@@ -2,9 +2,10 @@
 name: engineering-simplicity
 description: >
   Use when designing, implementing, refactoring, or reviewing code, and when
-  planning experiments, training runs, or ablations. Avoid overengineering
-  and unnecessary computation. Prefer simple, scientifically correct
-  solutions that fit the available time and compute budget.
+  evaluating prior results or planning experiments, training runs, or
+  ablations. Avoid overengineering and unnecessary computation.
+  Prefer simple, scientifically correct solutions that fit the available
+  time and compute budget.
 ---
 
 # Engineering Simplicity
@@ -57,6 +58,21 @@ Prioritize scientific and numerical correctness over file-level integrity checks
 - Do not confuse auditability with scientific correctness.
 - Never silently change scientific settings to satisfy infrastructure constraints.
 - Test the behavior that matters. Simplicity must not compromise correctness, safety, reproducibility, or necessary error handling.
+
+## Keep research goal-driven
+
+Before starting more work, ask: **Will this bring us meaningfully closer to the research goal?**
+
+Identify the user's primary metrics, performance target, scientific question, and intended contribution. Take the shortest credible path to meeting the target and supporting the central claims.
+
+- Review prior experiments and their conclusions before proposing new ones. A change in architecture or implementation does not, by itself, invalidate earlier findings.
+- **Imperfect evidence is not the same as no evidence.** A previous comparison may guide an engineering decision without establishing which change caused an improvement. Select models on comparable validation results; require stronger evidence for causal claims.
+- Before repeating a study, state what the existing results leave unresolved, what new information a rerun would provide, and why it matters now.
+- Focus ablations on the work's scientific contributions. Do not expand the experiment list just to cover every implementation detail or anticipate hypothetical reviewer requests.
+- Prioritize the primary metrics. Investigate secondary metrics when they expose a meaningful failure or threaten the validity of the result.
+- Compare against relevant baselines under a fair evaluation protocol. Do not tune on the test set. Report limitations honestly.
+
+Once the performance target is met and the central claims are adequately supported, prioritize analysis, writing, and publication. Recommend further experiments only for a material gap in the evidence, a threat to validity, or an explicit research objective.
 
 ## Respect time and compute budgets
 
